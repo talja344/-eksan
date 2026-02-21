@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pres Hesaplama Sistemi</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#121212;
+    color:white;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#1e1e1e;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:5px;
+    background:#2c2c2c;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.hesapla{
+    background:#e10600;
+    color:white;
+}
+
+.temizle{
+    background:#555;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Pres Ağırlık & Çap Hesaplama</h2>
+
+<div class="card">
+
+<label>Malzeme</label>
+<select id="malzeme">
+    <option value="7850">Çelik (7850 kg/m³)</option>
+    <option value="2700">Alüminyum (2700 kg/m³)</option>
+</select>
+
+<label>İç Çap (mm)</label>
+<input type="number" id="icCap">
+
+<label>Dış Çap (mm)</label>
+<input type="number" id="disCap">
+
+<label>Genişlik (mm)</label>
+<input type="number" id="genislik">
+
+<button class="hesapla" onclick="hesapla()">Hesapla</button>
+<button class="temizle" onclick="temizle()">Temizle</button>
+
+<h3 id="sonuc"></h3>
+
+</div>
+
+</div>
+
+<script>
+function hesapla(){
+
+    let yogunluk = parseFloat(document.getElementById("malzeme").value);
+    let ic = parseFloat(document.getElementById("icCap").value) / 1000;
+    let dis = parseFloat(document.getElementById("disCap").value) / 1000;
+    let gen = parseFloat(document.getElementById("genislik").value) / 1000;
+
+    if(!ic || !dis || !gen){
+        alert("Tüm alanları doldur.");
+        return;
+    }
+
+    let hacim = Math.PI * (Math.pow(dis/2,2) - Math.pow(ic/2,2)) * gen;
+    let agirlik = hacim * yogunluk;
+
+    document.getElementById("sonuc").innerHTML = 
+        "Ağırlık: " + agirlik.toFixed(2) + " kg";
+}
+
+function temizle(){
+    document.getElementById("icCap").value = "";
+    document.getElementById("disCap").value = "";
+    document.getElementById("genislik").value = "";
+    document.getElementById("sonuc").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
